@@ -1,0 +1,77 @@
+{
+	"name": "@turystack/native-testing",
+	"description": "Test harness for turystack native apps: screens under native-ui's providers (SwiftPM, Gradle), and an E2E runner over Maestro that opens a run of the test audience and keeps a video and a screenshot per step of every scenario.",
+	"private": false,
+	"version": "1.0.0",
+	"packageManager": "pnpm@10.12.3",
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"bin": {
+		"turystack-native-e2e": "./dist/cli.js"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"files": [
+		"android/nativetesting/build.gradle.kts",
+		"android/nativetesting/src",
+		"android/settings.gradle.kts",
+		"dist",
+		"ios/NativeTesting/Package.swift",
+		"ios/NativeTesting/Sources",
+		"ios/NativeTesting/Tests",
+		"!**/build",
+		"!**/.gradle",
+		"!**/.build",
+		"!**/.kotlin",
+		"!**/.swiftpm",
+		"!**/local.properties",
+		"!**/.DS_Store"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/turystack/native-testing.git"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"check": "biome check ./src",
+		"check:fix": "biome check --write ./src",
+		"prepack": "pnpm run build",
+		"test": "vitest run",
+		"test:cov": "vitest run --coverage",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@turystack/native-molda": "^1.0.0",
+		"@turystack/native-ui": "^1.0.0",
+		"@turystack/testing-client": "^1.0.0",
+		"yaml": "^2.8.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.4",
+		"@types/node": "^24.0.0",
+		"@vitest/coverage-v8": "^4.1.10",
+		"typescript": "^7.0.2",
+		"vitest": "^4.1.10"
+	},
+	"turystack": {
+		"catalog": {
+			"level": "when-needed",
+			"area": "iPhone and Android",
+			"purpose": "Tests of a screen, and end to end on the device",
+			"useWhen": "The product has an app for iPhone or Android",
+			"instead": "A web app: react-testing",
+			"requires": "A simulator or an emulator, and Maestro"
+		}
+	},
+	"license": "MIT"
+}

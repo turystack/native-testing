@@ -1,0 +1,3 @@
+# Build products: xcodebuild and swift build write here when no derived data path is given.
+.build/
+.swiftpm/

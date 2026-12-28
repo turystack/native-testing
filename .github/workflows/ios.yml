@@ -1,0 +1,52 @@
+name: iOS
+
+on:
+  # Called by publish.yml, so nothing reaches npm without this passing.
+  workflow_call:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    name: iOS
+    runs-on: macos-26
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: native-testing
+
+      # Read from the folder beside this one.
+      - name: Checkout native-i18n
+        uses: actions/checkout@v4
+        with:
+          path: native-i18n
+          repository: turystack/native-i18n
+
+      # Read from the folder beside this one.
+      - name: Checkout native-molda
+        uses: actions/checkout@v4
+        with:
+          path: native-molda
+          repository: turystack/native-molda
+
+      # Read from the folder beside this one.
+      - name: Checkout native-ui
+        uses: actions/checkout@v4
+        with:
+          path: native-ui
+          repository: turystack/native-ui
+
+      - name: Swift Tests
+        working-directory: native-testing/ios/NativeTesting
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]*\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}')
+          xcodebuild test -scheme NativeTesting -destination "platform=iOS Simulator,id=$DEVICE"
