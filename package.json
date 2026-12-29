@@ -2,7 +2,7 @@
 	"name": "@turystack/native-testing",
 	"description": "Test harness for turystack native apps: screens under native-ui's providers (SwiftPM, Gradle), and an E2E runner over Maestro that opens a run of the test audience and keeps a video and a screenshot per step of every scenario.",
 	"private": false,
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"packageManager": "pnpm@10.12.3",
 	"type": "module",
 	"sideEffects": false,
